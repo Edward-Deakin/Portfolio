@@ -17,6 +17,17 @@ const {
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+        // Runs before first paint so dark mode doesn't flash white
+        const mq = matchMedia('(prefers-color-scheme: dark)');
+        const applyTheme = () => {
+            document.documentElement.classList.toggle('dark', mq.matches);
+            document.documentElement.style.colorScheme = mq.matches ? 'dark' : 'light';
+        };
+        applyTheme();
+        mq.addEventListener('change', applyTheme);
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href="https://edwarddeakin.uk/" />
