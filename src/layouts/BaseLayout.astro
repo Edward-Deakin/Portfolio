@@ -1,22 +1,35 @@
 ---
 // src/layouts/BaseLayout.astro
 import '../styles/global.css';
-const { title = "Edward Deakin" } = Astro.props;
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const {
+    title = "Edward Deakin",
+    description = "Software Engineering Student @ Lancaster University",
+} = Astro.props;
 ---
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PC50XWN4WK"></script>
-    <script is:inline>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://edwarddeakin.uk/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
-        gtag('config', 'G-PC50XWN4WK');
-    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://edwarddeakin.uk/" />
+    <meta property="og:image" content="https://edwarddeakin.uk/avatar.jpg" />
+    <meta property="og:image:alt" content="Edward Deakin" />
+    <meta name="twitter:card" content="summary" />
 </head>
 <body class="bg-background text-foreground min-h-screen">
 <slot />
