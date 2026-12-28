@@ -30,9 +30,7 @@ The local deployment will initially include details from my portfolio, please re
 
 ## Image of Live Site
 
-<a href="https://edwarddeakin.uk">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
-    <img src="docs/screenshot-light.png" alt="Screenshot of edwarddeakin.uk">
-  </picture>
-</a>
+<p align="center">
+  <a href="https://edwarddeakin.uk"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png"><img src="docs/screenshot-light.png" alt="Desktop view of edwarddeakin.uk" width="72%"></picture></a>
+  <a href="https://edwarddeakin.uk"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/mobile-dark.png"><img src="docs/mobile-light.png" alt="Mobile view of edwarddeakin.uk" width="22%"></picture></a>
+</p>
