@@ -1,25 +1,49 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard';
-import ProjectCarousel from '../components/ProjectCarousel';
-import ProfileAvatar from '../components/ProfileAvatar';
+import ProjectGrid from '../components/ProjectGrid.astro';
 import SocialButton from '../components/SocialButton';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faGithub, faLinkedin, faDiscord} from '@fortawesome/free-brands-svg-icons';
 import {faEnvelope, faEye} from '@fortawesome/free-solid-svg-icons';
+
+const projects = [
+    {
+        title: "stops.live",
+        description: "An all-in-one travel solution for trains and buses.",
+        highlight: "I'm building a reliable tracker that shows live trains moving on a map. Rail data has limited documentation, mostly written for people already in the industry, so I've had to work out much of it myself.",
+        tech: ["TypeScript", "Next.js", "Valkey/Redis"],
+        linkLabel: "Work in progress",
+        featured: true,
+    },
+    {
+        title: "TheyChat",
+        description: "A secure self-hosted web chat application, built for my A Level Computer Science coursework.",
+        highlight: "Received 65/70 (93%) for the graded version.",
+        linkLabel: "Public version coming soon",
+        tech: ["Python", "Flask"],
+    },
+    {
+        title: "edwarddeakin.uk",
+        description: "This site. Self-hosted on a VPS, and deployed automatically from GitHub.",
+        highlight: "My personal website highlighting my achievements, built to help me learn new tech stacks.",
+        tech: ["Astro", "React", "Tailwind CSS", "Coolify"],
+        link: "https://github.com/Edward-Deakin/Portfolio",
+        linkLabel: "View code",
+    },
+];
 ---
 <BaseLayout title="Edward Deakin">
     <main class="max-w-3xl mx-auto px-6 py-16">
         <section class="mb-12 flex flex-col items-center text-center">
-            <ProfileAvatar
-                  client:load
+            <img
                     src="/avatar.jpg"
-                    fallback="ED"
                     alt="Edward Deakin"
-                    className="h-30 w-30 text-3xl mb-4">
-            </ProfileAvatar>
+                    width="120"
+                    height="120"
+                    class="mb-4 size-30 rounded-full object-cover"
+            />
             <h1 class="text-3xl font-bold mb-2">Edward Deakin</h1>
-            <p class="text-muted-foreground mb-4">MSci Software Engineering Student<br/>2026 - Current &middot; Lancaster University<br/><br/>Software Engineer Intern @ <u><a href="https://zerops.io" target="_blank">Zerops</a></u></p>
+            <p class="text-muted-foreground mb-4">MSci Software Engineering Student<br/>2026 - Current &middot; Lancaster University<br/><br/>Software Engineer Intern @ <a href="https://zerops.io" target="_blank" rel="noopener noreferrer" class="underline">Zerops</a></p>
             <a
                     href="/cv.pdf"
                     target="_blank"
@@ -41,21 +65,13 @@ import {faEnvelope, faEye} from '@fortawesome/free-solid-svg-icons';
         <section class="mt-6">
             <h2 class="text-xl font-semibold mb-4">About Me</h2>
             <p class="text-muted-foreground mb-4">I've always been passionate about technology and programming since a young age.
-                My journey started with ASP.NET in Visual Studio, thanks to the guidance of my <u><a href="https://www.linkedin.com/in/harry-conor-lucas/" target="_blank">older relative</a></u>.
+                My journey started with ASP.NET in Visual Studio, thanks to the guidance of my <a href="https://www.linkedin.com/in/harry-conor-lucas/" target="_blank" rel="noopener noreferrer" class="underline">older relative</a>.
                 Today, I aspire to become a software engineer at a startup, where I can build impactful software that improves people's lives.</p>
         </section>
 
-        <section class="mt-6">
+        <section class="mt-10">
             <h2 class="text-xl font-semibold mb-4">My Projects</h2>
-            <p class="text-muted-foreground mb-4">You can use the arrows or scroll horizontally to view my other projects</p>
-            <ProjectCarousel
-                    client:visible
-                    projects={[
-                        {title: "stops.live", description: "An all-in-one travel solution for trains and buses", link: "https://stops.live", tags: ["🚧 WIP"]},
-                        {title: "edwarddeakin.uk", description: "A website about me - you are already on it!", link: "https://github.com/Edward-Deakin/Portfolio", tags: ["Public via GitHub"]},
-                        {title: "TheyChat", description: "A secure self-hosted web chat application", link: "#", tags: ["📚 NEA"]},
-                    ]}
-            />
+            <ProjectGrid projects={projects} />
         </section>
     </main>
 </BaseLayout>

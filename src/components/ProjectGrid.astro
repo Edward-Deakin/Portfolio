@@ -1,0 +1,73 @@
+---
+// src/components/ProjectGrid.astro
+interface Project {
+    title: string;
+    description: string;
+    highlight?: string;
+    status?: string;
+    tech?: string[];
+    link?: string;
+    linkLabel?: string;
+    image?: string;
+    imageAlt?: string;
+    featured?: boolean;
+}
+
+interface Props {
+    projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+<ul class="grid list-none gap-4 p-0 sm:grid-cols-2">
+    {projects.map((project) => (
+        <li
+            class:list={[
+                "flex flex-col overflow-hidden rounded-xl border! border-gray-200! dark:border-gray-800! bg-card text-card-foreground",
+                project.featured && "sm:col-span-2",
+            ]}
+        >
+            {project.image && (
+                <img
+                    src={project.image}
+                    alt={project.imageAlt ?? `Screenshot of ${project.title}`}
+                    loading="lazy"
+                    class="aspect-video w-full object-cover object-top"
+                />
+            )}
+            <div class="flex flex-1 flex-col p-5">
+                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-semibold">{project.title}</h3>
+                    {project.status && (
+                        <span class="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">{project.status}</span>
+                    )}
+                </div>
+                <p class="text-sm text-muted-foreground">{project.description}</p>
+                {project.highlight && <p class="mt-3 text-sm">{project.highlight}</p>}
+                {project.tech && project.tech.length > 0 && (
+                    <ul class="mt-4 flex list-none flex-wrap gap-2 p-0" aria-label="Technologies used">
+                        {project.tech.map((item) => (
+                            <li class="rounded-md bg-muted px-2 py-1 text-xs">{item}</li>
+                        ))}
+                    </ul>
+                )}
+                {project.link && (
+                    <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.linkLabel ?? "View project"}: ${project.title}`}
+                        class="mt-auto self-start pt-4 text-sm underline underline-offset-4"
+                    >
+                        {project.linkLabel ?? "View project"} →
+                    </a>
+                )}
+                {!project.link && project.linkLabel && (
+                    <span class="mt-auto self-start pt-4 text-sm text-muted-foreground">
+                        {project.linkLabel}
+                    </span>
+                )}
+            </div>
+        </li>
+    ))}
+</ul>
