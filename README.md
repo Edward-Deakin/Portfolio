@@ -32,4 +32,9 @@ The local deployment will initially include details from my portfolio, please re
 
 ## Image of Live Site
 
-![Live Site](https://edwarddeakin.uk/githubScreenshot.png)
+<a href="https://edwarddeakin.uk">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+    <img src="docs/screenshot-light.png" alt="Screenshot of edwarddeakin.uk">
+  </picture>
+</a>
