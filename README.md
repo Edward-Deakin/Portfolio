@@ -8,14 +8,12 @@ My personal portfolio designed around clean Swiss aesthetic
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Zerops](https://img.shields.io/badge/Deployed_on-Zerops-6C4EFF?style=flat-square)
 
 ## Stack
 
 - [Astro](https://astro.build) with React integration for a plug-and-play component system
 - [shadcn/ui](https://ui.shadcn.com) components paired with TailwindCSS used for its clean pre-built components
 - TypeScript, JS, HTML and CSS languages used
-- Code deployed on [Zerops](https://zerops.io)
 
 ## Local Deployment
 
